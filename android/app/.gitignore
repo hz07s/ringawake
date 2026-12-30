@@ -1,0 +1,3 @@
+build/
+# Server, web and Firebase of each build.
+app.properties

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Since Android 17 the addresses of the local network need it, and 10.0.2.2 is one. The real server does not. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <!-- The server of this computer, without HTTPS, seen from the emulator. Only in the debug version. -->
+    <application android:networkSecurityConfig="@xml/sync_debug_network" />
+</manifest>
