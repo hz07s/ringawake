@@ -1,0 +1,330 @@
+{
+  "createPerson": {
+    "method": "POST",
+    "path": "/v1/people",
+    "auth": "none",
+    "approval": "never",
+    "body": "CreatePerson",
+    "answer": "SessionOpened"
+  },
+  "startLogin": {
+    "method": "POST",
+    "path": "/v1/logins",
+    "auth": "none",
+    "approval": "never",
+    "body": "StartLogin",
+    "answer": "LoginStarted"
+  },
+  "claimLogin": {
+    "method": "POST",
+    "path": "/v1/logins/claim",
+    "auth": "none",
+    "approval": "never",
+    "body": "ClaimLogin",
+    "answer": "LoginResult"
+  },
+  "seeLogin": {
+    "method": "POST",
+    "path": "/v1/logins/inspect",
+    "auth": "session",
+    "approval": "never",
+    "body": "LoginCode",
+    "answer": "LoginSeen"
+  },
+  "approveLogin": {
+    "method": "POST",
+    "path": "/v1/logins/approve",
+    "auth": "session",
+    "approval": "always",
+    "body": "LoginCode",
+    "answer": "Ok"
+  },
+  "sync": {
+    "method": "GET",
+    "path": "/v1/sync",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "Snapshot"
+  },
+  "live": {
+    "method": "GET",
+    "path": "/v1/live",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "LiveMessage"
+  },
+  "updateMe": {
+    "method": "PATCH",
+    "path": "/v1/me",
+    "auth": "session",
+    "approval": "widening",
+    "body": "UpdateMe",
+    "answer": "Ok"
+  },
+  "deleteMe": {
+    "method": "DELETE",
+    "path": "/v1/me",
+    "auth": "session",
+    "approval": "always",
+    "body": null,
+    "answer": "Ok"
+  },
+  "listDevices": {
+    "method": "GET",
+    "path": "/v1/devices",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "DeviceList"
+  },
+  "updateDevice": {
+    "method": "PUT",
+    "path": "/v1/devices/me",
+    "auth": "android",
+    "approval": "never",
+    "body": "UpdateDevice",
+    "answer": "Ok"
+  },
+  "replaceKey": {
+    "method": "PUT",
+    "path": "/v1/devices/me/approval-key",
+    "auth": "android",
+    "approval": "never",
+    "body": "ReplaceKey",
+    "answer": "KeyReplaced"
+  },
+  "closeDevice": {
+    "method": "DELETE",
+    "path": "/v1/devices/:device",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "Ok"
+  },
+  "startApproval": {
+    "method": "POST",
+    "path": "/v1/approvals",
+    "auth": "android",
+    "approval": "never",
+    "body": null,
+    "answer": "Challenge"
+  },
+  "createInvite": {
+    "method": "POST",
+    "path": "/v1/invites",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "Invite"
+  },
+  "seeInvite": {
+    "method": "POST",
+    "path": "/v1/invites/open",
+    "auth": "session",
+    "approval": "never",
+    "body": "InviteSecret",
+    "answer": "InviteSeen"
+  },
+  "acceptInvite": {
+    "method": "POST",
+    "path": "/v1/invites/accept",
+    "auth": "session",
+    "approval": "widening",
+    "body": "AcceptInvite",
+    "answer": "LinkAnswer"
+  },
+  "renewInvite": {
+    "method": "POST",
+    "path": "/v1/invites/:invite/renew",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "RenewedQr"
+  },
+  "cancelInvite": {
+    "method": "DELETE",
+    "path": "/v1/invites/:invite",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "Ok"
+  },
+  "confirmLink": {
+    "method": "POST",
+    "path": "/v1/links/:person/confirm",
+    "auth": "session",
+    "approval": "widening",
+    "body": "ConfirmLink",
+    "answer": "LinkAnswer"
+  },
+  "removeLink": {
+    "method": "DELETE",
+    "path": "/v1/links/:person",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "Ok"
+  },
+  "seeCard": {
+    "method": "GET",
+    "path": "/v1/links/:person/card",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "LinkCard"
+  },
+  "trustPerson": {
+    "method": "POST",
+    "path": "/v1/links/:person/trust",
+    "auth": "android",
+    "approval": "always",
+    "body": null,
+    "answer": "LinkAnswer"
+  },
+  "blockPerson": {
+    "method": "POST",
+    "path": "/v1/links/:person/block",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "Ok"
+  },
+  "unblockPerson": {
+    "method": "DELETE",
+    "path": "/v1/blocks/:person",
+    "auth": "session",
+    "approval": "always",
+    "body": null,
+    "answer": "Ok"
+  },
+  "putGrant": {
+    "method": "PUT",
+    "path": "/v1/links/:person/grant",
+    "auth": "session",
+    "approval": "widening",
+    "body": "GrantSettings",
+    "answer": "LinkAnswer"
+  },
+  "revokeGrant": {
+    "method": "DELETE",
+    "path": "/v1/links/:person/grant",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "Ok"
+  },
+  "renewGrant": {
+    "method": "POST",
+    "path": "/v1/links/:person/grant/renew",
+    "auth": "android",
+    "approval": "never",
+    "body": null,
+    "answer": "LinkAnswer"
+  },
+  "pausePerson": {
+    "method": "POST",
+    "path": "/v1/links/:person/pause",
+    "auth": "session",
+    "approval": "never",
+    "body": "Pause",
+    "answer": "Ok"
+  },
+  "resumePerson": {
+    "method": "POST",
+    "path": "/v1/links/:person/resume",
+    "auth": "android",
+    "approval": "always",
+    "body": null,
+    "answer": "Ok"
+  },
+  "pauseAll": {
+    "method": "POST",
+    "path": "/v1/pause",
+    "auth": "session",
+    "approval": "never",
+    "body": "Pause",
+    "answer": "Ok"
+  },
+  "resumeAll": {
+    "method": "POST",
+    "path": "/v1/resume",
+    "auth": "android",
+    "approval": "always",
+    "body": null,
+    "answer": "Ok"
+  },
+  "cutAll": {
+    "method": "POST",
+    "path": "/v1/cut-all",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "Ok"
+  },
+  "createAlarm": {
+    "method": "POST",
+    "path": "/v1/alarms",
+    "auth": "session",
+    "approval": "never",
+    "body": "CreateAlarm",
+    "answer": "CreatedAlarms"
+  },
+  "updateAlarm": {
+    "method": "PATCH",
+    "path": "/v1/alarms/:alarm",
+    "auth": "session",
+    "approval": "never",
+    "body": "UpdateAlarm",
+    "answer": "OutgoingAnswer"
+  },
+  "cancelAlarm": {
+    "method": "DELETE",
+    "path": "/v1/alarms/:alarm",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "OutgoingAnswer"
+  },
+  "acceptAlarm": {
+    "method": "POST",
+    "path": "/v1/incoming/:alarm/accept",
+    "auth": "android",
+    "approval": "always",
+    "body": null,
+    "answer": "Ok"
+  },
+  "declineAlarm": {
+    "method": "POST",
+    "path": "/v1/incoming/:alarm/decline",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "Ok"
+  },
+  "skipAlarm": {
+    "method": "PUT",
+    "path": "/v1/incoming/:alarm/skip",
+    "auth": "session",
+    "approval": "widening",
+    "body": "SkipNext",
+    "answer": "Ok"
+  },
+  "pushEvents": {
+    "method": "POST",
+    "path": "/v1/events",
+    "auth": "android",
+    "approval": "never",
+    "body": "PushEvents",
+    "answer": "EventsTaken"
+  },
+  "readNotice": {
+    "method": "DELETE",
+    "path": "/v1/notices/:notice",
+    "auth": "session",
+    "approval": "never",
+    "body": null,
+    "answer": "Ok"
+  }
+}

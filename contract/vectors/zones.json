@@ -1,0 +1,17 @@
+{
+  "about": "Instant of a local date and time. An hour that does not exist moves to the first valid instant AFTER the gap (03:00, not 03:30: java.time's atZone does the latter, so use ZoneRules.getTransition(...).dateTimeAfter). A repeated hour is the first of the two.",
+  "cases": [
+    { "name": "Arequipa has no daylight saving time", "zone": "America/Lima", "date": "2026-12-30", "local_time": "07:00", "instant": "2026-12-30T12:00:00Z" },
+    { "name": "Midnight", "zone": "America/Lima", "date": "2027-01-01", "local_time": "00:00", "instant": "2027-01-01T05:00:00Z" },
+    { "name": "Madrid in winter", "zone": "Europe/Madrid", "date": "2027-01-10", "local_time": "07:00", "instant": "2027-01-10T06:00:00Z" },
+    { "name": "Madrid in summer", "zone": "Europe/Madrid", "date": "2027-07-10", "local_time": "07:00", "instant": "2027-07-10T05:00:00Z" },
+    { "name": "Madrid: 02:30 does not exist", "zone": "Europe/Madrid", "date": "2027-03-28", "local_time": "02:30", "instant": "2027-03-28T01:00:00Z" },
+    { "name": "Madrid: 03:00 exists", "zone": "Europe/Madrid", "date": "2027-03-28", "local_time": "03:00", "instant": "2027-03-28T01:00:00Z" },
+    { "name": "Madrid: 02:30 happens twice", "zone": "Europe/Madrid", "date": "2027-10-31", "local_time": "02:30", "instant": "2027-10-31T00:30:00Z" },
+    { "name": "New York: 02:15 does not exist", "zone": "America/New_York", "date": "2027-03-14", "local_time": "02:15", "instant": "2027-03-14T07:00:00Z" },
+    { "name": "New York: 01:30 happens twice", "zone": "America/New_York", "date": "2027-11-07", "local_time": "01:30", "instant": "2027-11-07T05:30:00Z" },
+    { "name": "Offset with minutes", "zone": "Asia/Kathmandu", "date": "2027-02-01", "local_time": "06:00", "instant": "2027-02-01T00:15:00Z" },
+    { "name": "Lord Howe moves half an hour: 02:15 does not exist", "zone": "Australia/Lord_Howe", "date": "2027-10-03", "local_time": "02:15", "instant": "2027-10-02T15:30:00Z" },
+    { "name": "UTC", "zone": "UTC", "date": "2028-02-29", "local_time": "23:59", "instant": "2028-02-29T23:59:00Z" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "about": "What somebody opens, scans, pastes or types. Remove the spaces around it. If it ends in `f_` or `d_` plus 22 characters of A-Z a-z 0-9 _ -, and that is the whole text or comes right after a `#`, that is the secret: `friend` for f_, `login` for d_. If not, as a code: capital letters, without spaces, `-` or `_`, O is 0, I and L are 1; it is good if 8 characters of 0-9 A-H J K M N P-T V-Z are left, and it is written XXXX-XXXX. Anything else is null. `secret` is what is sent to the server, never the whole link.",
+  "cases": [
+    { "name": "invitation link or QR", "text": "https://ringawake.example/i#f_AbCdEfGhIjKlMnOpQrSt-_", "kind": "friend", "secret": "f_AbCdEfGhIjKlMnOpQrSt-_" },
+    { "name": "from another host: the host decides nothing, the secret always goes to our server", "text": "http://localhost:5173/i#f_AbCdEfGhIjKlMnOpQrSt-_", "kind": "friend", "secret": "f_AbCdEfGhIjKlMnOpQrSt-_" },
+    { "name": "only the secret, pasted with spaces", "text": "  f_AbCdEfGhIjKlMnOpQrSt-_\n", "kind": "friend", "secret": "f_AbCdEfGhIjKlMnOpQrSt-_" },
+    { "name": "QR to open the account on another device: it is not a link", "text": "d_AbCdEfGhIjKlMnOpQrSt-_", "kind": "login", "secret": "d_AbCdEfGhIjKlMnOpQrSt-_" },
+    { "name": "the code that is dictated", "text": "abcd efgh", "kind": "friend", "secret": "ABCD-EFGH" },
+    { "name": "the code with the usual confusions", "text": "o1il-0000", "kind": "friend", "secret": "0111-0000" },
+    { "name": "a link without a secret", "text": "https://ringawake.example/i", "kind": null, "secret": null },
+    { "name": "cut short", "text": "https://ringawake.example/i#f_AbCdEfGh", "kind": null, "secret": null },
+    { "name": "the secret outside the fragment: it would have reached a server, and it is not ours", "text": "https://ringawake.example/i?f_AbCdEfGhIjKlMnOpQrSt-_", "kind": null, "secret": null },
+    { "name": "something after the secret", "text": "https://ringawake.example/i#f_AbCdEfGhIjKlMnOpQrSt-_&x=1", "kind": null, "secret": null },
+    { "name": "a letter that the codes do not use", "text": "UUUU-UUUU", "kind": null, "secret": null },
+    { "name": "nothing", "text": "", "kind": null, "secret": null }
+  ]
+}

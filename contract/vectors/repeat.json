@@ -1,0 +1,27 @@
+{
+  "about": "When one that repeats rings. Every local day from `date` on, included, whose weekday is in `weekdays` (1 = Monday, 7 = Sunday) and is not `skip`, at `local_time` in `zone` (an hour that does not exist or happens twice, as in zones.json), before `until`, not included. `next`: the instants after `after`, not included, in order; if there are more than those listed, `more` is true.",
+  "cases": [
+    { "name": "Monday to Friday from a Wednesday: the weekend is jumped", "zone": "America/Lima", "date": "2026-12-30", "local_time": "07:00", "weekdays": [1, 2, 3, 4, 5], "skip": null, "until": "2027-01-29T00:00:00Z", "after": "2026-12-30T11:40:00Z",
+      "next": ["2026-12-30T12:00:00Z", "2026-12-31T12:00:00Z", "2027-01-01T12:00:00Z", "2027-01-04T12:00:00Z"], "more": true },
+    { "name": "exactly at its time, the next one is another day", "zone": "America/Lima", "date": "2026-12-30", "local_time": "07:00", "weekdays": [3], "skip": null, "until": "2027-01-10T00:00:00Z", "after": "2026-12-30T12:00:00Z",
+      "next": ["2027-01-06T12:00:00Z"], "more": false },
+    { "name": "the first day is not one of the week days", "zone": "America/Lima", "date": "2027-01-05", "local_time": "07:00", "weekdays": [1], "skip": null, "until": "2027-01-20T00:00:00Z", "after": "2026-12-30T12:00:00Z",
+      "next": ["2027-01-11T12:00:00Z", "2027-01-18T12:00:00Z"], "more": false },
+    { "name": "only the next one is skipped", "zone": "America/Lima", "date": "2026-12-30", "local_time": "07:00", "weekdays": [1, 2, 3, 4, 5, 6, 7], "skip": "2026-12-31", "until": "2027-01-03T00:00:00Z", "after": "2026-12-30T12:00:00Z",
+      "next": ["2027-01-01T12:00:00Z", "2027-01-02T12:00:00Z"], "more": false },
+    { "name": "the end counts as an instant: at that very moment it no longer rings", "zone": "America/Lima", "date": "2026-12-30", "local_time": "07:00", "weekdays": [4, 5], "skip": null, "until": "2027-01-01T12:00:00Z", "after": "2026-12-30T12:00:00Z",
+      "next": ["2026-12-31T12:00:00Z"], "more": false },
+    { "name": "Madrid changes to summer: the wall clock stays, the instant moves", "zone": "Europe/Madrid", "date": "2027-03-26", "local_time": "07:00", "weekdays": [1, 6, 7], "skip": null, "until": "2027-03-30T00:00:00Z", "after": "2027-03-26T00:00:00Z",
+      "next": ["2027-03-27T06:00:00Z", "2027-03-28T05:00:00Z", "2027-03-29T05:00:00Z"], "more": false },
+    { "name": "Madrid: 02:30 does not exist on Sunday, so that day it is at 03:00", "zone": "Europe/Madrid", "date": "2027-03-27", "local_time": "02:30", "weekdays": [1, 6, 7], "skip": null, "until": "2027-03-30T00:00:00Z", "after": "2027-03-26T00:00:00Z",
+      "next": ["2027-03-27T01:30:00Z", "2027-03-28T01:00:00Z", "2027-03-29T00:30:00Z"], "more": false },
+    { "name": "Madrid goes back to winter: 02:30 happens twice and rings only the first time", "zone": "Europe/Madrid", "date": "2027-10-30", "local_time": "02:30", "weekdays": [1, 6, 7], "skip": null, "until": "2027-11-02T00:00:00Z", "after": "2027-10-29T00:00:00Z",
+      "next": ["2027-10-30T00:30:00Z", "2027-10-31T00:30:00Z", "2027-11-01T01:30:00Z"], "more": false },
+    { "name": "between the two 02:30 it has already rung", "zone": "Europe/Madrid", "date": "2027-10-31", "local_time": "02:30", "weekdays": [1, 7], "skip": null, "until": "2027-11-02T00:00:00Z", "after": "2027-10-31T00:45:00Z",
+      "next": ["2027-11-01T01:30:00Z"], "more": false },
+    { "name": "it is still yesterday for whoever receives", "zone": "America/Lima", "date": "2026-12-30", "local_time": "23:30", "weekdays": [3], "skip": null, "until": "2027-01-02T00:00:00Z", "after": "2026-12-31T03:00:00Z",
+      "next": ["2026-12-31T04:30:00Z"], "more": false },
+    { "name": "nothing left", "zone": "America/Lima", "date": "2026-12-30", "local_time": "07:00", "weekdays": [3], "skip": "2026-12-30", "until": "2027-01-05T00:00:00Z", "after": "2026-12-30T11:40:00Z",
+      "next": [], "more": false }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "about": "Approval with fingerprint or PIN (S3). `message` is what the phone signs with SHA256withECDSA; `body` is exactly the text sent in the request (empty when there is none). The signature is not reproducible, so here is one that must verify.",
+  "person": "0123456789abcdef0123456789abcdef",
+  "device": "0123456789abcdef",
+  "nonce": "bm9uY2Utbm9uY2Utbm9uY2U",
+  "method": "PUT",
+  "path": "/v1/links/fedcba9876543210fedcba9876543210/grant",
+  "body": "{\"start_min\":0}",
+  "message": "wake/approval/1\nPUT\n/v1/links/fedcba9876543210fedcba9876543210/grant\n0123456789abcdef0123456789abcdef\n0123456789abcdef\nbm9uY2Utbm9uY2Utbm9uY2U\nf3af42769230c85947b53fc080ff4f839d511caf21a4e863b70bd76029ba7507",
+  "public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECP3bTuncUJftLnBALT8q6wO+0tyCUf4FuAAeNiMFbwbzmtDwnCo5oHj65nFsWg3lrNN9eCjzIXjwvNjylxzokw==",
+  "signature_der": "MEQCHwb7l9I/FszyvR1c/tXkgX0dmwEj3vsF9dioFnAiAc0CIQCpDe13ARAUZNq9OLx09Sx+CGeg98rHT+bUq9k0LpFLPg=="
+}

@@ -1,0 +1,253 @@
+{
+  "states": {
+    "sent": {
+      "inferred": true,
+      "finished": false
+    },
+    "awaiting_approval": {
+      "inferred": true,
+      "finished": false
+    },
+    "stored": {
+      "inferred": false,
+      "finished": false
+    },
+    "ringing": {
+      "inferred": false,
+      "finished": false
+    },
+    "paused_between_rounds": {
+      "inferred": false,
+      "finished": false
+    },
+    "stopped": {
+      "inferred": false,
+      "finished": true
+    },
+    "awake": {
+      "inferred": false,
+      "finished": true
+    },
+    "no_answer": {
+      "inferred": false,
+      "finished": true
+    },
+    "late": {
+      "inferred": true,
+      "finished": false
+    },
+    "not_delivered": {
+      "inferred": true,
+      "finished": true
+    },
+    "unconfirmed": {
+      "inferred": true,
+      "finished": true
+    },
+    "not_rung": {
+      "inferred": false,
+      "finished": true
+    },
+    "cancel_pending": {
+      "inferred": true,
+      "finished": false
+    },
+    "cancelled": {
+      "inferred": false,
+      "finished": true
+    },
+    "unavailable": {
+      "inferred": true,
+      "finished": true
+    }
+  },
+  "transitions": {
+    "sent": [
+      "stored",
+      "late",
+      "not_delivered",
+      "unconfirmed",
+      "cancel_pending",
+      "cancelled",
+      "unavailable",
+      "ringing",
+      "paused_between_rounds",
+      "stopped",
+      "awake",
+      "no_answer",
+      "not_rung"
+    ],
+    "awaiting_approval": [
+      "sent",
+      "stored",
+      "late",
+      "cancelled",
+      "unavailable",
+      "ringing",
+      "paused_between_rounds",
+      "stopped",
+      "awake",
+      "no_answer",
+      "not_rung"
+    ],
+    "stored": [
+      "sent",
+      "late",
+      "unconfirmed",
+      "cancel_pending",
+      "cancelled",
+      "unavailable",
+      "ringing",
+      "paused_between_rounds",
+      "stopped",
+      "awake",
+      "no_answer",
+      "not_rung"
+    ],
+    "late": [
+      "stored",
+      "not_delivered",
+      "unconfirmed",
+      "cancel_pending",
+      "cancelled",
+      "unavailable",
+      "ringing",
+      "paused_between_rounds",
+      "stopped",
+      "awake",
+      "no_answer",
+      "not_rung"
+    ],
+    "cancel_pending": [
+      "cancelled",
+      "not_delivered",
+      "unconfirmed",
+      "unavailable",
+      "ringing",
+      "paused_between_rounds",
+      "stopped",
+      "awake",
+      "no_answer",
+      "not_rung"
+    ],
+    "ringing": [
+      "cancel_pending",
+      "paused_between_rounds",
+      "stopped",
+      "awake",
+      "no_answer",
+      "not_rung",
+      "unconfirmed",
+      "cancelled"
+    ],
+    "paused_between_rounds": [
+      "cancel_pending",
+      "ringing",
+      "stopped",
+      "awake",
+      "no_answer",
+      "not_rung",
+      "unconfirmed",
+      "cancelled"
+    ],
+    "stopped": [
+      "cancel_pending",
+      "ringing",
+      "paused_between_rounds",
+      "awake",
+      "no_answer",
+      "not_rung",
+      "unconfirmed",
+      "cancelled"
+    ],
+    "unconfirmed": [
+      "cancel_pending",
+      "stored",
+      "cancelled",
+      "unavailable",
+      "ringing",
+      "paused_between_rounds",
+      "stopped",
+      "awake",
+      "no_answer",
+      "not_rung"
+    ],
+    "not_delivered": [
+      "stored",
+      "unconfirmed",
+      "cancelled",
+      "unavailable",
+      "ringing",
+      "paused_between_rounds",
+      "stopped",
+      "awake",
+      "no_answer",
+      "not_rung"
+    ],
+    "no_answer": [
+      "stopped",
+      "awake",
+      "ringing"
+    ],
+    "not_rung": [],
+    "awake": [],
+    "cancelled": [],
+    "unavailable": []
+  },
+  "repeat_transitions": {
+    "sent": [
+      "awaiting_approval",
+      "stored",
+      "late",
+      "cancel_pending",
+      "cancelled",
+      "unavailable"
+    ],
+    "late": [
+      "awaiting_approval",
+      "stored",
+      "cancel_pending",
+      "cancelled",
+      "unavailable",
+      "not_delivered"
+    ],
+    "awaiting_approval": [
+      "sent",
+      "stored",
+      "cancel_pending",
+      "cancelled",
+      "unavailable"
+    ],
+    "stored": [
+      "sent",
+      "cancel_pending",
+      "cancelled",
+      "unavailable"
+    ],
+    "unavailable": [
+      "sent",
+      "stored",
+      "cancel_pending",
+      "cancelled"
+    ],
+    "cancel_pending": [
+      "cancelled",
+      "unavailable",
+      "not_delivered"
+    ],
+    "cancelled": [],
+    "not_delivered": []
+  },
+  "may_ring_again": [
+    "stopped",
+    "unconfirmed"
+  ],
+  "pushed": [
+    "awake",
+    "no_answer",
+    "late",
+    "not_delivered",
+    "unconfirmed",
+    "not_rung"
+  ]
+}

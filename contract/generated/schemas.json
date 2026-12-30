@@ -1,0 +1,2402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AcceptInvite": {
+      "type": "object",
+      "properties": {
+        "secret": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_ -]{4,64}$"
+        },
+        "grant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GrantSettings"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "secret",
+        "grant"
+      ],
+      "additionalProperties": false
+    },
+    "AlarmId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "AlarmStateName": {
+      "type": "string",
+      "enum": [
+        "sent",
+        "awaiting_approval",
+        "stored",
+        "ringing",
+        "paused_between_rounds",
+        "stopped",
+        "awake",
+        "no_answer",
+        "late",
+        "not_delivered",
+        "unconfirmed",
+        "not_rung",
+        "cancel_pending",
+        "cancelled",
+        "unavailable"
+      ]
+    },
+    "AlarmText": {
+      "type": "string",
+      "maxLength": 560
+    },
+    "ApiError": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string",
+          "enum": [
+            "bad_request",
+            "wrong_code_kind",
+            "own_invite",
+            "wrong_match",
+            "unauthorized",
+            "forbidden",
+            "signup_closed",
+            "phone_only",
+            "approval_required",
+            "approval_invalid",
+            "not_found",
+            "invalid_code",
+            "conflict",
+            "finished",
+            "already_linked",
+            "unavailable",
+            "outside_schedule",
+            "too_soon",
+            "too_close",
+            "in_past",
+            "limit_reached",
+            "needs_acceptance",
+            "too_large",
+            "rate_limited",
+            "too_many_attempts",
+            "internal",
+            "try_again"
+          ]
+        },
+        "alarm": {
+          "$ref": "#/$defs/Outgoing"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    },
+    "Blocked": {
+      "type": "object",
+      "properties": {
+        "person": {
+          "$ref": "#/$defs/PersonId"
+        },
+        "name": {
+          "type": "string"
+        },
+        "since": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "person",
+        "name",
+        "since"
+      ]
+    },
+    "Challenge": {
+      "type": "object",
+      "properties": {
+        "nonce": {
+          "type": "string"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "nonce",
+        "expires_at"
+      ]
+    },
+    "ClaimLogin": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "android"
+            },
+            "label": {
+              "$ref": "#/$defs/Label"
+            },
+            "zone": {
+              "$ref": "#/$defs/Zone"
+            },
+            "approval_key": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/PublicKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "push": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Push"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "code": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_ -]{4,64}$"
+            },
+            "claim": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "kind",
+            "label",
+            "zone",
+            "approval_key",
+            "push",
+            "code",
+            "claim"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "web"
+            },
+            "label": {
+              "$ref": "#/$defs/Label"
+            },
+            "zone": {
+              "$ref": "#/$defs/Zone"
+            },
+            "code": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_ -]{4,64}$"
+            },
+            "claim": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "kind",
+            "label",
+            "zone",
+            "code",
+            "claim"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ConfirmLink": {
+      "type": "object",
+      "properties": {
+        "match": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 99
+        },
+        "grant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GrantSettings"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "match",
+        "grant"
+      ],
+      "additionalProperties": false
+    },
+    "CreateAlarm": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "$ref": "#/$defs/RequestId"
+            },
+            "to": {
+              "minItems": 1,
+              "maxItems": 20,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PersonId"
+              }
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AlarmText"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "voice": {
+              "type": "null"
+            },
+            "kind": {
+              "type": "string",
+              "const": "now"
+            }
+          },
+          "required": [
+            "request_id",
+            "to",
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "$ref": "#/$defs/RequestId"
+            },
+            "to": {
+              "minItems": 1,
+              "maxItems": 20,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PersonId"
+              }
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AlarmText"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "voice": {
+              "type": "null"
+            },
+            "kind": {
+              "type": "string",
+              "const": "at"
+            },
+            "date": {
+              "$ref": "#/$defs/LocalDate"
+            },
+            "local_time": {
+              "$ref": "#/$defs/LocalTime"
+            },
+            "repeat": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Repeat"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "request_id",
+            "to",
+            "kind",
+            "date",
+            "local_time"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "CreatePerson": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "android"
+            },
+            "label": {
+              "$ref": "#/$defs/Label"
+            },
+            "zone": {
+              "$ref": "#/$defs/Zone"
+            },
+            "approval_key": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/PublicKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "push": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Push"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "name": {
+              "$ref": "#/$defs/Name"
+            }
+          },
+          "required": [
+            "kind",
+            "label",
+            "zone",
+            "approval_key",
+            "push",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "web"
+            },
+            "label": {
+              "$ref": "#/$defs/Label"
+            },
+            "zone": {
+              "$ref": "#/$defs/Zone"
+            },
+            "name": {
+              "$ref": "#/$defs/Name"
+            }
+          },
+          "required": [
+            "kind",
+            "label",
+            "zone",
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "CreateResult": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "$ref": "#/$defs/PersonId"
+        },
+        "alarm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Outgoing"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "$ref": "#/$defs/AlarmStateName"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RefusalReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "to",
+        "alarm",
+        "state",
+        "reason"
+      ]
+    },
+    "CreatedAlarms": {
+      "type": "object",
+      "properties": {
+        "group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AlarmId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CreateResult"
+          }
+        },
+        "server_time": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "group",
+        "results",
+        "server_time"
+      ]
+    },
+    "Device": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "$ref": "#/$defs/DeviceId"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "android",
+            "web"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "created_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "this_one": {
+          "type": "boolean"
+        },
+        "rings": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "device",
+        "kind",
+        "label",
+        "created_at",
+        "this_one",
+        "rings"
+      ]
+    },
+    "DeviceId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "DeviceList": {
+      "type": "object",
+      "properties": {
+        "devices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Device"
+          }
+        }
+      },
+      "required": [
+        "devices"
+      ]
+    },
+    "EventId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{16,64}$"
+    },
+    "EventsTaken": {
+      "type": "object",
+      "properties": {
+        "taken": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventId"
+          }
+        },
+        "server_time": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "taken",
+        "server_time"
+      ]
+    },
+    "Grant": {
+      "type": "object",
+      "properties": {
+        "settings": {
+          "$ref": "#/$defs/GrantSettings"
+        },
+        "granted_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "paused": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pause"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "suspended": {
+          "type": "boolean"
+        },
+        "on_phone": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "settings",
+        "granted_at",
+        "expires_at",
+        "paused",
+        "suspended",
+        "on_phone"
+      ]
+    },
+    "GrantSettings": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "default": "allow",
+          "type": "string",
+          "enum": [
+            "allow",
+            "ask"
+          ]
+        },
+        "wake_now": {
+          "default": true,
+          "type": "boolean"
+        },
+        "start_min": {
+          "default": 300,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1439
+        },
+        "end_min": {
+          "default": 1320,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440
+        },
+        "now_per_day": {
+          "default": 3,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "alarms_per_day": {
+          "default": 3,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "allow_text": {
+          "default": true,
+          "type": "boolean"
+        },
+        "speak_text": {
+          "default": false,
+          "type": "boolean"
+        },
+        "lasts": {
+          "default": "idle_90d",
+          "type": "string",
+          "enum": [
+            "idle_90d",
+            "24h",
+            "7d"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Incoming": {
+      "type": "object",
+      "properties": {
+        "alarm": {
+          "$ref": "#/$defs/AlarmId"
+        },
+        "from": {
+          "$ref": "#/$defs/PersonId"
+        },
+        "rev": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "ring",
+            "ask",
+            "remove"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "now",
+            "at"
+          ]
+        },
+        "date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocalDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "local_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocalTime"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "repeat": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "weekdays": {
+                  "minItems": 1,
+                  "maxItems": 7,
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 7
+                  }
+                },
+                "skip": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/LocalDate"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "weekdays",
+                "skip"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "has_text": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "alarm",
+        "from",
+        "rev",
+        "action",
+        "kind",
+        "date",
+        "local_time",
+        "at",
+        "expires_at",
+        "repeat",
+        "accepted",
+        "has_text",
+        "text"
+      ]
+    },
+    "Instant": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8640000000000000
+    },
+    "Invite": {
+      "type": "object",
+      "properties": {
+        "invite": {
+          "$ref": "#/$defs/InviteId"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "qr": {
+          "type": "object",
+          "properties": {
+            "secret": {
+              "type": "string"
+            },
+            "expires_at": {
+              "$ref": "#/$defs/Instant"
+            }
+          },
+          "required": [
+            "secret",
+            "expires_at"
+          ]
+        },
+        "code": {
+          "type": "object",
+          "properties": {
+            "secret": {
+              "type": "string"
+            },
+            "expires_at": {
+              "$ref": "#/$defs/Instant"
+            }
+          },
+          "required": [
+            "secret",
+            "expires_at"
+          ]
+        },
+        "link": {
+          "type": "object",
+          "properties": {
+            "secret": {
+              "type": "string"
+            },
+            "expires_at": {
+              "$ref": "#/$defs/Instant"
+            }
+          },
+          "required": [
+            "secret",
+            "expires_at"
+          ]
+        }
+      },
+      "required": [
+        "invite",
+        "expires_at",
+        "qr",
+        "code",
+        "link"
+      ]
+    },
+    "InviteId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "InviteSecret": {
+      "type": "object",
+      "properties": {
+        "secret": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_ -]{4,64}$"
+        }
+      },
+      "required": [
+        "secret"
+      ],
+      "additionalProperties": false
+    },
+    "InviteSeen": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "name",
+        "expires_at"
+      ]
+    },
+    "KeyReplaced": {
+      "type": "object",
+      "properties": {
+        "works_from": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "works_from"
+      ]
+    },
+    "Label": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "Link": {
+      "type": "object",
+      "properties": {
+        "person": {
+          "$ref": "#/$defs/PersonId"
+        },
+        "name": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "confirm_here",
+            "waiting_other",
+            "active"
+          ]
+        },
+        "since": {
+          "$ref": "#/$defs/Instant"
+        },
+        "match": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "match_options": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "they_allow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Terms"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "i_allow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "person",
+        "name",
+        "state",
+        "since",
+        "match",
+        "match_options",
+        "they_allow",
+        "i_allow"
+      ]
+    },
+    "LinkAnswer": {
+      "type": "object",
+      "properties": {
+        "link": {
+          "$ref": "#/$defs/Link"
+        }
+      },
+      "required": [
+        "link"
+      ]
+    },
+    "LinkCard": {
+      "type": "object",
+      "properties": {
+        "ready": {
+          "type": "boolean"
+        },
+        "now_left": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "ready",
+        "now_left"
+      ]
+    },
+    "LiveMessage": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "sync"
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "type",
+            "seq"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "outgoing"
+            },
+            "alarm": {
+              "$ref": "#/$defs/Outgoing"
+            }
+          },
+          "required": [
+            "type",
+            "alarm"
+          ]
+        }
+      ]
+    },
+    "LocalDate": {
+      "type": "string",
+      "pattern": "^20\\d\\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    },
+    "LocalTime": {
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+    },
+    "LoginCode": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_ -]{4,64}$"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "LoginResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "waiting"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "opened"
+            },
+            "session": {
+              "$ref": "#/$defs/SessionOpened"
+            }
+          },
+          "required": [
+            "status",
+            "session"
+          ]
+        }
+      ]
+    },
+    "LoginSeen": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "web",
+            "android"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "expires_at"
+      ]
+    },
+    "LoginStarted": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "claim": {
+          "type": "string"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "code",
+        "claim",
+        "expires_at"
+      ]
+    },
+    "Me": {
+      "type": "object",
+      "properties": {
+        "person": {
+          "$ref": "#/$defs/PersonId"
+        },
+        "name": {
+          "type": "string"
+        },
+        "zone": {
+          "type": "string"
+        },
+        "device": {
+          "$ref": "#/$defs/DeviceId"
+        },
+        "ringer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeviceId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "paused": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pause"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "now_total_per_day": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "repeat_changes": {
+          "$ref": "#/$defs/RepeatChanges"
+        }
+      },
+      "required": [
+        "person",
+        "name",
+        "zone",
+        "device",
+        "ringer",
+        "paused",
+        "now_total_per_day",
+        "repeat_changes"
+      ]
+    },
+    "Name": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "Notice": {
+      "type": "object",
+      "properties": {
+        "notice": {
+          "$ref": "#/$defs/NoticeId"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "will_not_ring",
+            "not_stored_yet",
+            "still_waiting",
+            "repeat_ending",
+            "grant_expiring",
+            "person_changed_phone"
+          ]
+        },
+        "person": {
+          "$ref": "#/$defs/PersonId"
+        },
+        "alarm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AlarmId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "notice",
+        "kind",
+        "person",
+        "alarm",
+        "created_at"
+      ]
+    },
+    "NoticeId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "Ok": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "ok"
+      ]
+    },
+    "Outgoing": {
+      "type": "object",
+      "properties": {
+        "alarm": {
+          "$ref": "#/$defs/AlarmId"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AlarmId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "to": {
+          "$ref": "#/$defs/PersonId"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "now",
+            "at"
+          ]
+        },
+        "rev": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocalDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "local_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocalTime"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "has_text": {
+          "type": "boolean"
+        },
+        "state": {
+          "$ref": "#/$defs/AlarmStateName"
+        },
+        "repeat": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "weekdays": {
+                  "minItems": 1,
+                  "maxItems": 7,
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 7
+                  }
+                },
+                "until": {
+                  "$ref": "#/$defs/Instant"
+                }
+              },
+              "required": [
+                "weekdays",
+                "until"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "alarm",
+        "group",
+        "to",
+        "kind",
+        "rev",
+        "date",
+        "local_time",
+        "at",
+        "has_text",
+        "state",
+        "repeat"
+      ]
+    },
+    "OutgoingAnswer": {
+      "type": "object",
+      "properties": {
+        "alarm": {
+          "$ref": "#/$defs/Outgoing"
+        }
+      },
+      "required": [
+        "alarm"
+      ]
+    },
+    "Pause": {
+      "type": "object",
+      "properties": {
+        "until": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Instant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "until"
+      ],
+      "additionalProperties": false
+    },
+    "PendingInvite": {
+      "type": "object",
+      "properties": {
+        "invite": {
+          "$ref": "#/$defs/InviteId"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "invite",
+        "expires_at"
+      ]
+    },
+    "PersonId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "PhoneEvent": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "$ref": "#/$defs/EventId"
+            },
+            "alarm": {
+              "$ref": "#/$defs/AlarmId"
+            },
+            "rev": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "at": {
+              "$ref": "#/$defs/Instant"
+            },
+            "type": {
+              "type": "string",
+              "const": "stored"
+            },
+            "scheduled_for": {
+              "$ref": "#/$defs/Instant"
+            }
+          },
+          "required": [
+            "event_id",
+            "alarm",
+            "rev",
+            "n",
+            "at",
+            "type",
+            "scheduled_for"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "$ref": "#/$defs/EventId"
+            },
+            "alarm": {
+              "$ref": "#/$defs/AlarmId"
+            },
+            "rev": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "at": {
+              "$ref": "#/$defs/Instant"
+            },
+            "type": {
+              "type": "string",
+              "const": "ringing"
+            },
+            "until": {
+              "$ref": "#/$defs/Instant"
+            }
+          },
+          "required": [
+            "event_id",
+            "alarm",
+            "rev",
+            "n",
+            "at",
+            "type",
+            "until"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "$ref": "#/$defs/EventId"
+            },
+            "alarm": {
+              "$ref": "#/$defs/AlarmId"
+            },
+            "rev": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "at": {
+              "$ref": "#/$defs/Instant"
+            },
+            "type": {
+              "type": "string",
+              "const": "round_ended"
+            },
+            "until": {
+              "$ref": "#/$defs/Instant"
+            }
+          },
+          "required": [
+            "event_id",
+            "alarm",
+            "rev",
+            "n",
+            "at",
+            "type",
+            "until"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "$ref": "#/$defs/EventId"
+            },
+            "alarm": {
+              "$ref": "#/$defs/AlarmId"
+            },
+            "rev": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "at": {
+              "$ref": "#/$defs/Instant"
+            },
+            "type": {
+              "type": "string",
+              "const": "stopped"
+            }
+          },
+          "required": [
+            "event_id",
+            "alarm",
+            "rev",
+            "n",
+            "at",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "$ref": "#/$defs/EventId"
+            },
+            "alarm": {
+              "$ref": "#/$defs/AlarmId"
+            },
+            "rev": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "at": {
+              "$ref": "#/$defs/Instant"
+            },
+            "type": {
+              "type": "string",
+              "const": "awake"
+            }
+          },
+          "required": [
+            "event_id",
+            "alarm",
+            "rev",
+            "n",
+            "at",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "$ref": "#/$defs/EventId"
+            },
+            "alarm": {
+              "$ref": "#/$defs/AlarmId"
+            },
+            "rev": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "at": {
+              "$ref": "#/$defs/Instant"
+            },
+            "type": {
+              "type": "string",
+              "const": "no_answer"
+            }
+          },
+          "required": [
+            "event_id",
+            "alarm",
+            "rev",
+            "n",
+            "at",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "$ref": "#/$defs/EventId"
+            },
+            "alarm": {
+              "$ref": "#/$defs/AlarmId"
+            },
+            "rev": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "at": {
+              "$ref": "#/$defs/Instant"
+            },
+            "type": {
+              "type": "string",
+              "const": "not_rung"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "powered_off",
+                "total_silence",
+                "missing_permission",
+                "in_call",
+                "other"
+              ]
+            }
+          },
+          "required": [
+            "event_id",
+            "alarm",
+            "rev",
+            "n",
+            "at",
+            "type",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "$ref": "#/$defs/EventId"
+            },
+            "alarm": {
+              "$ref": "#/$defs/AlarmId"
+            },
+            "rev": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "at": {
+              "$ref": "#/$defs/Instant"
+            },
+            "type": {
+              "type": "string",
+              "const": "refused"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "no_permission",
+                "paused",
+                "outside_schedule",
+                "limit",
+                "expired"
+              ]
+            }
+          },
+          "required": [
+            "event_id",
+            "alarm",
+            "rev",
+            "n",
+            "at",
+            "type",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "$ref": "#/$defs/EventId"
+            },
+            "alarm": {
+              "$ref": "#/$defs/AlarmId"
+            },
+            "rev": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "at": {
+              "$ref": "#/$defs/Instant"
+            },
+            "type": {
+              "type": "string",
+              "const": "cancelled"
+            }
+          },
+          "required": [
+            "event_id",
+            "alarm",
+            "rev",
+            "n",
+            "at",
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "PublicKey": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{100,200}={0,2}$"
+    },
+    "Push": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "fid",
+            "token"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_:.%-]{8,512}$"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "PushEvents": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PhoneEvent"
+          }
+        },
+        "applied": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "events"
+      ],
+      "additionalProperties": false
+    },
+    "PushMessage": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "string",
+              "const": "1"
+            },
+            "seq": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "server_time": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "type": {
+              "type": "string",
+              "const": "alarm"
+            },
+            "alarm": {
+              "$ref": "#/$defs/AlarmId"
+            },
+            "rev": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "sender": {
+              "$ref": "#/$defs/PersonId"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "now",
+                "at"
+              ]
+            },
+            "at": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "expires_at": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "date": {
+              "$ref": "#/$defs/LocalDate"
+            },
+            "local_time": {
+              "$ref": "#/$defs/LocalTime"
+            },
+            "accepted": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1"
+              ]
+            },
+            "has_text": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1"
+              ]
+            },
+            "weekdays": {
+              "type": "string",
+              "pattern": "^[1-7](,[1-7])*$"
+            },
+            "skip": {
+              "$ref": "#/$defs/LocalDate"
+            }
+          },
+          "required": [
+            "v",
+            "seq",
+            "server_time",
+            "type",
+            "alarm",
+            "rev",
+            "sender",
+            "kind",
+            "at",
+            "expires_at",
+            "accepted",
+            "has_text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "string",
+              "const": "1"
+            },
+            "seq": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "server_time": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "type": {
+              "type": "string",
+              "const": "remove"
+            },
+            "alarm": {
+              "$ref": "#/$defs/AlarmId"
+            },
+            "rev": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "expires_at": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            }
+          },
+          "required": [
+            "v",
+            "seq",
+            "server_time",
+            "type",
+            "alarm",
+            "rev",
+            "expires_at"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "string",
+              "const": "1"
+            },
+            "seq": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "server_time": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "type": {
+              "type": "string",
+              "const": "sync"
+            }
+          },
+          "required": [
+            "v",
+            "seq",
+            "server_time",
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "string",
+              "const": "1"
+            },
+            "seq": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "server_time": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "type": {
+              "type": "string",
+              "const": "status"
+            },
+            "alarm": {
+              "$ref": "#/$defs/AlarmId"
+            },
+            "state": {
+              "$ref": "#/$defs/AlarmStateName"
+            }
+          },
+          "required": [
+            "v",
+            "seq",
+            "server_time",
+            "type",
+            "alarm",
+            "state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "string",
+              "const": "1"
+            },
+            "seq": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "server_time": {
+              "type": "string",
+              "pattern": "^\\d+$"
+            },
+            "type": {
+              "type": "string",
+              "const": "notice"
+            },
+            "notice": {
+              "$ref": "#/$defs/NoticeId"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "will_not_ring",
+                "not_stored_yet",
+                "still_waiting",
+                "repeat_ending",
+                "grant_expiring",
+                "person_changed_phone"
+              ]
+            },
+            "person": {
+              "$ref": "#/$defs/PersonId"
+            }
+          },
+          "required": [
+            "v",
+            "seq",
+            "server_time",
+            "type",
+            "notice",
+            "kind",
+            "person"
+          ]
+        }
+      ]
+    },
+    "RefusalReason": {
+      "type": "string",
+      "enum": [
+        "outside_schedule",
+        "limit_reached",
+        "too_soon",
+        "too_close",
+        "in_past"
+      ]
+    },
+    "RenewedQr": {
+      "type": "object",
+      "properties": {
+        "qr": {
+          "type": "object",
+          "properties": {
+            "secret": {
+              "type": "string"
+            },
+            "expires_at": {
+              "$ref": "#/$defs/Instant"
+            }
+          },
+          "required": [
+            "secret",
+            "expires_at"
+          ]
+        }
+      },
+      "required": [
+        "qr"
+      ]
+    },
+    "Repeat": {
+      "type": "object",
+      "properties": {
+        "weekdays": {
+          "minItems": 1,
+          "maxItems": 7,
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          }
+        }
+      },
+      "required": [
+        "weekdays"
+      ],
+      "additionalProperties": false
+    },
+    "RepeatChanges": {
+      "type": "string",
+      "enum": [
+        "later",
+        "at_once"
+      ]
+    },
+    "ReplaceKey": {
+      "type": "object",
+      "properties": {
+        "approval_key": {
+          "$ref": "#/$defs/PublicKey"
+        }
+      },
+      "required": [
+        "approval_key"
+      ],
+      "additionalProperties": false
+    },
+    "RequestId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{16,64}$"
+    },
+    "SessionOpened": {
+      "type": "object",
+      "properties": {
+        "person": {
+          "$ref": "#/$defs/PersonId"
+        },
+        "device": {
+          "$ref": "#/$defs/DeviceId"
+        },
+        "token": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "server_time": {
+          "$ref": "#/$defs/Instant"
+        }
+      },
+      "required": [
+        "person",
+        "device",
+        "token",
+        "server_time"
+      ]
+    },
+    "SkipNext": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocalDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "additionalProperties": false
+    },
+    "Snapshot": {
+      "type": "object",
+      "properties": {
+        "server_time": {
+          "$ref": "#/$defs/Instant"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "me": {
+          "$ref": "#/$defs/Me"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Link"
+          }
+        },
+        "blocked": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Blocked"
+          }
+        },
+        "invites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PendingInvite"
+          }
+        },
+        "incoming": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Incoming"
+          }
+        },
+        "outgoing": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Outgoing"
+          }
+        },
+        "notices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Notice"
+          }
+        }
+      },
+      "required": [
+        "server_time",
+        "seq",
+        "me",
+        "links",
+        "blocked",
+        "invites",
+        "incoming",
+        "outgoing",
+        "notices"
+      ]
+    },
+    "StartLogin": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "web",
+            "android"
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/Label"
+        }
+      },
+      "required": [
+        "kind",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "Terms": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "allow",
+            "ask"
+          ]
+        },
+        "wake_now": {
+          "type": "boolean"
+        },
+        "start_min": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "end_min": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "now_per_day": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "alarms_per_day": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "allow_text": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "wake_now",
+        "start_min",
+        "end_min",
+        "now_per_day",
+        "alarms_per_day",
+        "allow_text"
+      ]
+    },
+    "UpdateAlarm": {
+      "type": "object",
+      "properties": {
+        "base_rev": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "date": {
+          "$ref": "#/$defs/LocalDate"
+        },
+        "local_time": {
+          "$ref": "#/$defs/LocalTime"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AlarmText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "repeat": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Repeat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "base_rev",
+        "date",
+        "local_time"
+      ],
+      "additionalProperties": false
+    },
+    "UpdateDevice": {
+      "type": "object",
+      "properties": {
+        "push": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Push"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "zone": {
+          "$ref": "#/$defs/Zone"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdateMe": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Name"
+        },
+        "zone": {
+          "$ref": "#/$defs/Zone"
+        },
+        "now_total_per_day": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "repeat_changes": {
+          "$ref": "#/$defs/RepeatChanges"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Zone": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_+/-]{1,63}$"
+    }
+  }
+}
