@@ -1,0 +1,66 @@
+/* Every color of the web. The first accent is the one of the brand (D51); the others can be chosen in the settings. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f1f3f7, #0b0d12);
+  --card: light-dark(#ffffff, #151921);
+  --raised: light-dark(#ffffff, #262c38);
+  --well: light-dark(#e6e9ef, #1c212b);
+  /* The side panel is a card where the cards are wells. */
+  --panel: light-dark(#ffffff, #151921);
+  --panel-well: light-dark(#e6e9ef, #0b0d12);
+  --panel-key: light-dark(#e0e4eb, #1c212b);
+  --input: light-dark(#ffffff, #1c212b);
+  --ink: light-dark(#0e1420, #f0f3f9);
+  --ink-2: light-dark(#4e586b, #b0b8c8);
+  --ink-3: light-dark(#5f697c, #8f99ac);
+  --line: light-dark(#e3e7ee, #232935);
+  --edge: light-dark(#d3d9e3, #333b4a);
+  /* Border of what can be pressed or written: 3:1 against its background. */
+  --field: light-dark(#858fa1, #6b7588);
+  --ok: light-dark(#13733f, #6fd49b);
+  --ok-soft: light-dark(#ddf3e6, #143324);
+  --warn: light-dark(#8a5200, #f0bd68);
+  --warn-soft: light-dark(#fdeed3, #382a12);
+  --bad: light-dark(#b3261e, #ff9d94);
+  --bad-soft: light-dark(#fce5e3, #3d1c1a);
+  --shade: light-dark(#1a223510, transparent);
+  --shade-far: light-dark(#1a22350d, transparent);
+  --shade-deep: light-dark(#1a223533, #00000080);
+  --veil: light-dark(#0e142066, #000000a6);
+  --person-0: #2f5fc4;
+  --person-1: #1c7a63;
+  --person-2: #a8483c;
+  --person-3: #7a5a18;
+  --person-4: #505c70;
+  --on-person: #ffffff;
+  --qr: #0e1420;
+  --on-qr: #ffffff;
+}
+
+:root, [data-accent='teal'] {
+  --accent: light-dark(#00786f, #4fd0c2);
+  --on-accent: light-dark(#ffffff, #00201d);
+  --accent-soft: light-dark(#d9f1ee, #123632);
+  --accent-text: light-dark(#00655d, #7fe0d5);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+:root[data-accent='blue'], [data-accent='blue'] {
+  --accent: light-dark(#1f5eff, #7aa2ff);
+  --on-accent: light-dark(#ffffff, #061233);
+  --accent-soft: light-dark(#e5ecff, #1b2a4d);
+  --accent-text: light-dark(#174ad1, #9dbaff);
+}
+:root[data-accent='coral'], [data-accent='coral'] {
+  --accent: light-dark(#c93a20, #ff8a70);
+  --on-accent: light-dark(#ffffff, #2c0a03);
+  --accent-soft: light-dark(#fde6e1, #40211a);
+  --accent-text: light-dark(#a82d16, #ffa995);
+}
+:root[data-accent='neutral'], [data-accent='neutral'] {
+  --accent: light-dark(#161b26, #f0f3f9);
+  --on-accent: light-dark(#ffffff, #0b0d12);
+  --accent-soft: light-dark(#e3e6ec, #2a303c);
+  --accent-text: light-dark(#161b26, #f0f3f9);
+}
