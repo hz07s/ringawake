@@ -1,0 +1,34 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.gradle/
+.kotlin/
+build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+google-services.json
+*service-account*.json
+test-results/
+*.log
+
+# Local databases and key of the server
+server/data/
+/data/
+
+# Addresses and Firebase project of the Android app
+android/app/app.properties
+
+# Builds to install by hand
+*.apk
+
+# Working notes that stay on this computer
+CLAUDE.local.md
+docs/encargo.md
+docs/estado.md
+docs/probar-laboratorio.md
+docs/avances/
+docs/investigacion/02-arquitectura.md
+docs/diseno/descartado/

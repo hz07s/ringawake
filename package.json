@@ -1,0 +1,33 @@
+{
+  "name": "wake-a-friend",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "contract",
+    "server",
+    "tools",
+    "web"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node tools/src/dev.ts",
+    "generate": "npm run generate -w @wake/contract",
+    "test": "vitest run",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "walk": "node tools/src/walk.ts",
+    "walk:worker": "node tools/src/dev-worker.ts --walk",
+    "test:long": "vitest run server/test/simulation.test.ts",
+    "web": "npm run dev -w @wake/web",
+    "web:build": "npm run build -w @wake/web",
+    "web:test": "npm run test -w @wake/web",
+    "web:e2e": "npm run test:e2e -w @wake/web",
+    "web:worker": "node tools/src/dev-worker.ts --page"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
