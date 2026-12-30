@@ -1,0 +1,18 @@
+{
+  "name": "@wake/tools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "dev": "node src/dev.ts",
+    "walk": "node src/walk.ts",
+    "dev:worker": "node src/dev-worker.ts",
+    "walk:worker": "node src/dev-worker.ts --walk"
+  },
+  "dependencies": {
+    "@wake/contract": "^0.0.0",
+    "@wake/server": "^0.0.0",
+    "ws": "^8.23.4"
+  }
+}

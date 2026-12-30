@@ -1,0 +1,23 @@
+{
+  "name": "@wake/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "start": "node src/node.ts",
+    "dev:worker": "wrangler dev",
+    "check:worker": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
+  },
+  "dependencies": {
+    "@wake/contract": "^0.0.0",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/ws": "^8.18.2",
+    "@wake/tools": "^0.0.0",
+    "wrangler": "^4.177.0"
+  }
+}

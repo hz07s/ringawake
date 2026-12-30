@@ -1,0 +1,28 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Provisional name (D26).
+  "name": "wake-a-friend",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "preview_urls": false,
+  // Requests are not recorded: not even who wakes whom and when.
+  "observability": { "enabled": false },
+  // The page, from the same origin as the API. `npm run web:build` makes it, with its headers in dist/_headers.
+  "assets": { "directory": "../web/dist", "not_found_handling": "single-page-application", "run_worker_first": ["/v1", "/v1/*"] },
+  "durable_objects": {
+    "bindings": [
+      { "name": "PEOPLE", "class_name": "PersonObject" },
+      { "name": "TICKETS", "class_name": "TicketObject" },
+      { "name": "GATES", "class_name": "GateObject" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PersonObject", "TicketObject", "GateObject"] }],
+  // Requests per minute at the entrance, the same numbers as PER_MINUTE in src/front.ts.
+  "ratelimits": [
+    { "name": "ADDRESS_BRAKE", "namespace_id": "7401", "simple": { "limit": 30, "period": 60 } },
+    { "name": "PERSON_BRAKE", "namespace_id": "7402", "simple": { "limit": 60, "period": 60 } }
+  ],
+  // Secrets, never here: TOKEN_KEY and FCM_SERVICE_ACCOUNT.
+  "vars": { "SIGNUPS": "open", "SIGNUPS_PER_DAY": "200", "SIGNUPS_PER_ADDRESS": "10", "SIGNUPS_PER_NETWORK": "50" }
+}
